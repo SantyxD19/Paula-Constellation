@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Paula ✨</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- PANTALLA DE BIENVENIDA -->
+    <section id="welcome">
+      <div class="content">
+        <p>Hay historias que pasan rápido...</p>
+
+        <h1>Bienvenida, Paula ✨</h1>
+
+        <p>Hay algo que llevo tiempo queriendo decirte.</p>
+
+        <button id="startBtn">Comenzar</button>
+      </div>
+    </section>
+
+    <!-- CONSTELACIÓN -->
+    <section id="constellation" class="hidden">
+      <h2>Nuestra Constelación 🧡</h2>
+
+      <!-- Fondo de estrellas -->
+      <div id="background-stars"></div>
+
+      <div class="sky">
+        <!-- Líneas SVG -->
+        <svg id="connections"></svg>
+
+        <!-- Estrellas principales -->
+        <div class="star star-1" data-id="0"></div>
+        <div class="star star-2" data-id="1"></div>
+        <div class="star star-3" data-id="2"></div>
+        <div class="star star-4" data-id="3"></div>
+        <div class="star star-5" data-id="4"></div>
+        <div class="star star-6" data-id="5"></div>
+        <div class="star star-7" data-id="6"></div>
+
+        <!-- Estrella final -->
+        <div class="star star-8 final-star" data-id="7"></div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden">
+      <div class="card">
+        <h2 id="memoryTitle"></h2>
+
+        <p id="memoryText"></p>
+
+        <button id="closeBtn">Continuar</button>
+      </div>
+    </div>
+
+    <section id="finalMessage" class="hidden">
+      <div class="final-content">
+        <h2 id="finalText"></h2>
+      </div>
+    </section>
+
+    <!-- CARTA FINAL -->
+    <section id="letter" class="hidden">
+      <div class="letter-content">
+        <h1>Para ti 🧡</h1>
+
+        ```
+        <p>Después de todo este tiempo, muchas cosas cambiaron.</p>
+
+        <p>Pero hay algo curioso.</p>
+
+        <p>Siempre encontraba una razón para pensar en ti otra vez.</p>
+
+        <p>
+          Gracias por estos años, por los momentos buenos, por ir volver tantas
+          veces jaja si estamso asi es por algo gracias por seguir siendo
+          alguien especial. Gracias por cada risa, por cada momento que
+          compartimos. Eres lo mejor que me ha pasado. Te quiero a ti y solo a
+          ti. Y no olvides que eres el AMDV 🧡
+        </p>
+
+        <p>No sé qué pase mañana...</p>
+
+        <p>
+          Pero sí sé que valía la pena intentarlo una vez más. Y estoy dispuesto
+          a darlo todo por ti.
+        </p>
+
+        <h2>✨ Paula ✨</h2>
+
+        <p class="signature">
+          Con cariño<br />
+          Santiago 🧡
+        </p>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

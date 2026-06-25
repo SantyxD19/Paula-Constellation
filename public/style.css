@@ -1,0 +1,469 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: white;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   PANTALLA INICIAL
+========================= */
+
+#welcome,
+#letter {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.content {
+  max-width: 700px;
+}
+
+.content h1 {
+  margin: 20px 0;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =========================
+   CONSTELACIÓN
+========================= */
+
+#constellation {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+#constellation h2 {
+  text-align: center;
+  padding-top: 20px;
+  position: relative;
+  z-index: 3;
+}
+
+.sky {
+  position: relative;
+  height: 90%;
+  z-index: 2;
+}
+
+/* =========================
+   FONDO DE ESTRELLAS
+========================= */
+
+#background-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.7;
+
+  animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+/* =========================
+   ESTRELLAS PRINCIPALES
+========================= */
+
+.star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+
+  box-shadow: 0 0 20px white;
+
+  animation: glow 2s infinite;
+
+  z-index: 5;
+}
+
+@keyframes glow {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   POSICIONES
+========================= */
+
+.star-1 {
+  top: 15%;
+  left: 20%;
+}
+
+.star-2 {
+  top: 35%;
+  left: 35%;
+}
+
+.star-3 {
+  top: 25%;
+  left: 55%;
+}
+
+.star-4 {
+  top: 50%;
+  left: 65%;
+}
+
+.star-5 {
+  top: 65%;
+  left: 45%;
+}
+
+.star-6 {
+  top: 70%;
+  left: 25%;
+}
+
+.star-7 {
+  top: 40%;
+  left: 80%;
+}
+
+.star-8 {
+  top: 20%;
+  left: 85%;
+}
+
+/* =========================
+   ÚLTIMA ESTRELLA
+========================= */
+
+.final-star {
+  background: #ffd700;
+
+  box-shadow:
+    0 0 10px #ffd700,
+    0 0 20px #ffd700,
+    0 0 40px #ffd700,
+    0 0 60px #ffd700;
+
+  animation: finalGlow 1.5s infinite;
+
+  z-index: 6;
+}
+
+@keyframes finalGlow {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.6);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   CONEXIONES
+========================= */
+
+#connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.connection-line {
+  stroke: white;
+  stroke-width: 2;
+
+  opacity: 0;
+
+  filter: drop-shadow(0 0 8px white);
+}
+
+.connection-line.active {
+  opacity: 1;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 100;
+}
+
+.card {
+  background: #111827;
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  text-align: center;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+}
+
+/* =========================
+   CARTA FINAL
+========================= */
+
+#letter {
+  opacity: 0;
+  transform: translateY(80px);
+}
+
+#letter.show {
+  animation: revealLetter 2s forwards;
+}
+
+@keyframes revealLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-content {
+  max-width: 700px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.03)
+  );
+
+  backdrop-filter: blur(10px);
+
+  padding: 50px;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.05),
+    0 0 40px rgba(255, 255, 255, 0.03);
+}
+
+/* Título */
+
+.letter-content h1 {
+  margin-bottom: 30px;
+
+  font-size: 3rem;
+
+  opacity: 0;
+
+  animation: fadeTitle 2s forwards;
+
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeTitle {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Párrafos */
+
+.letter-content p {
+  margin: 20px 0;
+  line-height: 1.8;
+
+  opacity: 0;
+
+  animation: fadeParagraph 1.5s forwards;
+}
+
+.letter-content p:nth-of-type(1) {
+  animation-delay: 1s;
+}
+
+.letter-content p:nth-of-type(2) {
+  animation-delay: 2s;
+}
+
+.letter-content p:nth-of-type(3) {
+  animation-delay: 3s;
+}
+
+.letter-content p:nth-of-type(4) {
+  animation-delay: 4s;
+}
+
+.letter-content p:nth-of-type(5) {
+  animation-delay: 5s;
+}
+
+.letter-content p:nth-of-type(6) {
+  animation-delay: 6s;
+}
+
+@keyframes fadeParagraph {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#finalMessage {
+  position: fixed;
+  inset: 0;
+
+  background: #020617;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 50;
+}
+
+.final-content {
+  text-align: center;
+  max-width: 700px;
+  padding: 30px;
+}
+
+#finalText {
+  font-size: 2rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 20px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  #constellation h2 {
+    font-size: 1.3rem;
+    padding: 20px;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+  }
+
+  .card h2 {
+    font-size: 1.3rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+  }
+
+  .letter-content {
+    width: 95%;
+    padding: 25px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .letter-content h1 {
+    font-size: 2rem;
+  }
+
+  .letter-content p {
+    font-size: 0.95rem;
+  }
+
+  #finalText {
+    font-size: 1.5rem;
+    padding: 20px;
+  }
+
+  .star {
+    width: 14px;
+    height: 14px;
+  }
+}
